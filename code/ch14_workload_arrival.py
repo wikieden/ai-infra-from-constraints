@@ -32,7 +32,7 @@ def window_demand(rate_long_in: float, rate_long_out: float) -> tuple[float, flo
 
 
 def decode_rate(seqs: int = 64, avg_ctx: int = 2742, beta: float = 1.792e12) -> tuple[float, float]:
-    """单卡 decode 上限：(一步毫秒, 每秒步数)。一步读权重 + 每条序列旧 KV，再写一份新 KV。"""
+    """给定平均上下文时的单卡 decode 带宽上界：(一步毫秒, 每秒步数)。请求组成变了要换 avg_ctx 重算。一步读权重 + 每条序列旧 KV，再写一份新 KV。"""
     step_bytes = R_W + seqs * avg_ctx * KV + seqs * KV
     t = step_bytes / beta
     return t * 1e3, seqs / t
@@ -64,6 +64,9 @@ def main() -> None:
         print(f"  {name}：输入 {inp:,.1f} token/s，decode {dec:,.1f} 步/s")
     ms, rate = decode_rate()
     print(f"  单卡一步 {ms:.2f} ms → {rate:,.2f} 步/s；两张 {2 * rate:,.2f} 步/s")
+    late = 2 * decode_rate(avg_ctx=2133)[1]
+    print(f"  后一分钟 1:9 平均上下文约 2,133：两张上界约 {late:,.0f} 步/s，60 秒积压约 {(7471.2 - late) * 60:,.0f} 步")
+    print("  下面按教学模型，固定用均匀混合的服务率")
     mu = 2 * rate
     arrivals = [4604.0] * 60 + [1736.8] * 60 + [7471.2] * 60
     peak, t_empty = simulate_backlog(arrivals[60:], mu)

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="780" height="380" viewBox="0 0 780 380">
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">后一分钟到达快于处理：积压到约 11 万步，停止到达后约 20 秒排空</text>
-<text x="16.0" y="370.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">流体模型：两张 RTX PRO 6000 每秒最多约 5,591 个 decode 步。0–60 s 每秒 1,736.8 步，60–120 s 每秒 7,471.2 步，之后不再到达。</text>
+<text x="16.0" y="370.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">流体模型：固定服务率约 5,591 步/s（均匀混合下估得，不随组成重算）。0–60 s 每秒 1,736.8 步，60–120 s 每秒 7,471.2 步，之后不再到达。</text>
 <line x1="90.0" y1="310.0" x2="710.0" y2="310.0" stroke="#e5e7eb" stroke-width="1"/>
 <text x="84.0" y="314.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">0K</text>
 <line x1="90.0" y1="226.7" x2="710.0" y2="226.7" stroke="#e5e7eb" stroke-width="1"/>

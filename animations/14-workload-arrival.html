@@ -4,7 +4,7 @@
 <style>svg text.cap{font-size:15px;font-weight:500}svg text.num{font-size:19px;font-weight:600}</style></head>
 <body><main>
 <h1>第 14 章 · 突发到达时的积压与排空</h1>
-<p class="sub">配套讲义：<a href="../lessons/14-workload-arrival.html">第 14 章 · 从单次请求到持续到达的负载：什么时候来，比来多少更要紧</a>。流体队列：三个 60 秒窗口各有一个到达速率（decode 步/秒），处理率固定为两张 RTX PRO 6000 的约 5,591 步/秒；120 秒后不再到达。</p>
+<p class="sub">配套讲义：<a href="../lessons/14-workload-arrival.html">第 14 章 · 从单次请求到持续到达的负载：什么时候来，比来多少更要紧</a>。流体队列：三个 60 秒窗口各有一个到达速率（decode 步/秒），处理率固定为两张 RTX PRO 6000 在均匀混合下估得的约 5,591 步/秒，不随请求组成重算；120 秒后不再到达。</p>
 <div class="panel"><svg id="sv" viewBox="0 0 680 380"></svg></div>
 <div class="row"><button id="play">▶ 播放</button><button id="step">→ 单步</button><button id="reset">↺ 从头开始</button></div>
 <div class="row"><label for="a">自己拖：第一个窗口</label><input type="range" id="a" min="0" max="9000" step="100" value="4604"><span id="av">4604</span></div><div class="row"><label for="b">第二个窗口</label><input type="range" id="b" min="0" max="9000" step="100" value="1737"><span id="bv">1737</span></div><div class="row"><label for="c">第三个窗口</label><input type="range" id="c" min="0" max="9000" step="100" value="7471"><span id="cv">7471</span></div>

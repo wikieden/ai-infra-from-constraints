@@ -67,7 +67,7 @@ def main() -> None:
     print("\n第二步：两种卡的阶段能力")
     d = {c: stage_gpu_s(c) for c in CARDS}
     for c, (dp, dd) in d.items():
-        print(f"  {c}：prefill {dp:.3f} s（{8192 / dp:.0f} token/s），decode 一步 {decode_step(c) * 1e3:.1f} ms（{32 / decode_step(c):.0f} 次/s），每请求 D {dd:.3f} GPU 秒")
+        print(f"  {c}：prefill {dp:.3f} s（{8192 / dp:.0f} token/s），decode 一步 {decode_step(c) * 1e3:.1f} ms（{32 / decode_step(c):.0f} 输出 token/s，{1 / decode_step(c):.1f} 次批量调用/s），每请求 D {dd:.3f} GPU 秒")
     print(f"  batch 32 生成到最后 KV {32 * 9216 * K_GQA / 1e9:.1f} GB")
 
     print("\n第三步：同构八张 A100")

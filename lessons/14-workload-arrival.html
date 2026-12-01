@@ -168,15 +168,47 @@ jupyter lab ch14_workload_arrival.ipynb</code></pre><p>也可以下载后直接�
 </table>
 <p><img alt="同样两分钟、同样总量，前一分钟要输入处理，后一分钟要生成" src="../figures/14-workload-arrival-demand.png" /></p>
 <p><em>图 14-2 · 三个时间窗的阶段需求。平均值完全一样，但前一分钟压力在 prefill，后一分钟压力在 decode。</em></p>
-<p><strong>decode 能跑多快</strong>（原文 L113）：两张 RTX PRO 6000（各 1.792 TB/s），每张一份 Qwen3-8B BF16，最多 64 条序列同时 decode。一步至少读 15.14 GB 权重 + 64 条序列的旧 KV（平均上下文约 2742 个 token × 144 KiB）≈ 41.02 GB，要 22.89 ms，单卡每秒最多约 2,796 步，两张约 5,591 步。这是带宽允许的上限，实测只会更低。</p>
+<p><strong>decode 能跑多快</strong>（原文 L113）：两张 RTX PRO 6000（各 1.792 TB/s），每张一份 Qwen3-8B BF16，最多 64 条序列同时 decode。一步至少读 15.14 GB 权重 + 64 条序列的旧 KV（平均上下文约 2742 个 token × 144 KiB）≈ 41.02 GB，要 22.89 ms。所以<strong>在均匀混合这一组成下</strong>，单卡的带宽上界约 2,796 步/秒，两张约 5,591 步/秒。</p>
+<p><strong>下面把 5,591 步/秒当成固定的服务率</strong>（原文 v1.1 的说明）。这是为了看清积压怎么形成的教学简化，<strong>不是每个时间窗的带宽上界</strong>：请求组成一变，平均上下文和要读的 KV 就变，上界也跟着变。用同一个公式重算（这一组是自己算的，原书没有给）：</p>
+<table>
+<thead>
+<tr>
+<th>时间窗</th>
+<th style="text-align: right;">平均上下文（token）</th>
+<th style="text-align: right;">两张卡的带宽上界（步/秒）</th>
+<th style="text-align: right;">到达（步/秒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>均匀混合 1 : 1</td>
+<td style="text-align: right;">2,742</td>
+<td style="text-align: right;">约 5,591</td>
+<td style="text-align: right;">4,604</td>
+</tr>
+<tr>
+<td>前一分钟 9 : 1</td>
+<td style="text-align: right;">5,362</td>
+<td style="text-align: right;">约 3,489</td>
+<td style="text-align: right;">1,736.8</td>
+</tr>
+<tr>
+<td>后一分钟 1 : 9</td>
+<td style="text-align: right;">2,133</td>
+<td style="text-align: right;">约 6,502</td>
+<td style="text-align: right;">7,471.2</td>
+</tr>
+</tbody>
+</table>
+<p>后一分钟按自己的上界算，60 秒积压约 5.8 万步，大约是固定服务率结果（约 11.3 万步）的一半。两种算法都会积压，但数值差很多，用之前先确认服务率对应哪种请求组成。</p>
 <p><strong>积压</strong>（原文 L108）：流体队列模型，按时间窗递推</p>
 <div class="arithmatex">\[Q_{k+1} = \max\left(0,\ Q_k + A_k - \mu_k \Delta t\right)\]</div>
 <ul>
 <li><span class="arithmatex">\(Q_k\)</span>：窗口开始时的积压；<span class="arithmatex">\(A_k\)</span>：窗口内新到的工作；<span class="arithmatex">\(\mu_k \Delta t\)</span>：窗口内能做完的量。</li>
 </ul>
-<p>后一分钟每秒多来 <span class="arithmatex">\(7471.2 - 5591.33 \approx 1879.87\)</span> 步，60 秒积压约 112,792 步；停止到达后还要 <span class="arithmatex">\(112792 / 5591.33 \approx 20.17\)</span> 秒才能排空。<strong>前一分钟没用掉的能力存不到后一分钟。</strong></p>
+<p>按固定服务率 5,591.33 步/秒，后一分钟每秒多来 <span class="arithmatex">\(7471.2 - 5591.33 \approx 1879.87\)</span> 步，60 秒积压约 112,792 步；停止到达后还要 <span class="arithmatex">\(112792 / 5591.33 \approx 20.17\)</span> 秒才能排空。<strong>前一分钟没用掉的能力存不到后一分钟。</strong></p>
 <p><img alt="后一分钟积压到约 11 万步，停止到达后再要约 20 秒排空" src="../figures/14-workload-arrival-backlog.png" /></p>
-<p><em>图 14-3 · 流体模型：前两个窗口处理能力足够，队列为空；第三个窗口到达快于处理，积压线性上升，到达停止后线性排空。</em></p>
+<p><em>图 14-3 · 流体模型，固定服务率 5,591 步/秒：第一分钟处理能力足够，队列为空；第二分钟到达快于处理，积压线性上升；到达停止后线性排空。图中没有按请求组成重算带宽上界。</em></p>
 <p><strong>一般规律</strong>（原文 L141）：到达速率 <span class="arithmatex">\(\lambda_w\)</span> 连续 <span class="arithmatex">\(\tau\)</span> 秒高于处理率 <span class="arithmatex">\(\mu\)</span>，积压 <span class="arithmatex">\((\lambda_w - \mu)\tau\)</span>，排空要 <span class="arithmatex">\((\lambda_w - \mu)\tau / \mu\)</span>。突发时长加倍，两者都加倍。</p>
 <p><strong>一句话</strong>：处理能力按平均值配够了，突发时段仍会积压；积压 = 超出速率 × 持续时间。</p>
 <h3 id="kv-2026-11-24">第四步：实测：KV 池填满时，等的是空间，不是算力（2026-11-24）</h3>
@@ -239,7 +271,7 @@ print(f&quot;TTFT {t_1 - t_a:.2f}s，完整 {t_G - t_a:.2f}s，块间隔 {(t_G -
 <p><strong>一句话</strong>：排队既可能因为算得不够快，也可能因为状态池满了、已有请求没释放空间；同样的总量，到达顺序会改变用户开始收到响应的时间。</p>
 <h2 id="_2">动画演示：突发到达时的积压与排空</h2>
 <p><img alt="流体队列" src="../animations/14-workload-arrival.gif" /></p>
-<p>可交互版：<a href="../animations/14-workload-arrival.html">animations/14-workload-arrival.html</a>（三个滑块：三个时间窗各自每秒到达多少 decode 步；处理率固定两张 RTX PRO 6000 的约 5,591 步/秒）。</p>
+<p>可交互版：<a href="../animations/14-workload-arrival.html">animations/14-workload-arrival.html</a>（三个滑块：三个时间窗各自每秒到达多少 decode 步；处理率固定为两张 RTX PRO 6000 在均匀混合下估得的约 5,591 步/秒，不随请求组成重算）。</p>
 <p><strong>怎么看</strong>：</p>
 <ol>
 <li>上半部分是到达速率（三个窗口各 60 秒）和处理率（虚线）；</li>
@@ -392,7 +424,13 @@ uv run pytest tests/test_ch14.py</code></p>
 <td>一步 22.89 ms，单卡约 2,796 步/秒</td>
 </tr>
 <tr>
-<td>第三步 积压</td>
+<td>第三步 按请求组成重算</td>
+<td>换平均上下文</td>
+<td><code>decode_rate(avg_ctx=2133)</code></td>
+<td>两张约 6,502 步/秒，60 秒积压约 5.8 万步</td>
+</tr>
+<tr>
+<td>第三步 积压（固定服务率）</td>
 <td>逐秒递推</td>
 <td><code>simulate_backlog([...], mu)</code></td>
 <td>峰值约 112,792 步，排空约 20.17 s</td>
@@ -411,7 +449,7 @@ uv run pytest tests/test_ch14.py</code></p>
 </code></pre>
 <p><strong>代码里才看得到的 3 件事</strong>：</p>
 <ol>
-<li>处理率是用均匀混合时的平均上下文 2742（精确值 2741.8）算的，代码得 2,795.70 步/秒、积压 112,788 步，原书是 2,795.66 和 112,792，差在舍入，测试放宽到几十步以内；原书说三个时间窗都沿用这个数，严格说后一分钟长输出类多、平均上下文更短，真实处理率会略高。</li>
+<li>处理率是用均匀混合时的平均上下文 2742（精确值 2741.8）算的，代码得 2,795.70 步/秒、积压 112,788 步，原书是 2,795.66 和 112,792，差在舍入，测试放宽到几十步以内；原书 v1.1 说明这是固定的教学服务率，不是各时间窗的带宽上界。<code>decode_rate(avg_ctx=2133)</code> 可以算出后一分钟两张卡的上界约 6,502 步/秒，比固定值高约 16%。</li>
 <li><code>simulate_backlog</code> 用 0.01 秒的小步长逐秒推进，和"按 60 秒窗口一步递推"结果一样，因为每个窗口内到达和处理都是匀速。</li>
 <li><code>p95_rank</code> 用 <code>math.ceil</code>；不同工具的百分位定义不一样（插值法会给出非整数位置），比较时先确认口径。</li>
 </ol>
@@ -422,7 +460,7 @@ uv run pytest tests/test_ch14.py</code></p>
 <li>用 <code>state_occupancy(λ, M0, τ)</code> 算一算：工具等待从 10 秒延长到 60 秒，平均占用涨几倍。</li>
 </ul><nav class="pager"><a href="13-model-comparison.html">← 第 13 章 · 整个模型的资源需求与比较：存多少、算多少、能放几条请求</a><a href="15-agent-tasks.html">第 15 章 · 多轮交互与 Agent 任务：前缀、成功成本、关键路径 →</a></nav>
 </main></div>
-<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/ai-infra-from-constraints">github.com/wikieden/ai-infra-from-constraints</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a></footer>
+<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/ai-infra-from-constraints">github.com/wikieden/ai-infra-from-constraints</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
 <script>(function(){var d=document.documentElement,K=["s","m","l","xl"];
 function save(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
 var s=document.getElementById("ab-theme");if(s){s.value=d.dataset.theme||"";s.onchange=function(){if(s.value)d.dataset.theme=s.value;else delete d.dataset.theme;save("ab-theme",s.value)}}

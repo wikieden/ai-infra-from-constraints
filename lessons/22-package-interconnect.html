@@ -99,8 +99,8 @@ jupyter lab ch22_package_interconnect.ipynb</code></pre><p>也可以下载后直
 <tr>
 <td>HGX B200</td>
 <td>90 GB，4 TB/s</td>
-<td>NV-HBI 10 TB/s</td>
-<td style="text-align: right;">2.5</td>
+<td>NV-HBI 10 TB/s（技术简报没注明是单向还是双向合计）</td>
+<td style="text-align: right;">2.5（按单向）或 1.25（按双向合计，每方向 5 TB/s）</td>
 <td style="text-align: right;">≈ 8.6 ms</td>
 <td style="text-align: right;">≈ 8.6 ms（受 die 1 的 HBM 限制）</td>
 </tr>
@@ -116,7 +116,7 @@ jupyter lab ch22_package_interconnect.ipynb</code></pre><p>也可以下载后直
 </table>
 <p>把处理 die 1 权重的计算挪到 die 1：两侧各读本地 21.5 ms，链路上只传输入和结果（比如 64 MiB，约 0.25 ms）。</p>
 <p><img alt="计算集中在 die 0 vs 放到权重所在的 die：910C 从约 127 ms 降到约 21.5 ms" src="../figures/22-package-interconnect-locality.png" /></p>
-<p><em>图 22-1 · 比值大于 1（B200）时两颗 die 可以当一颗 GPU 用；比值小于 1（910C）时，应让计算在本地反复用大块权重，只在 die 之间传小的输入和结果。CloudMatrix384 在 DeepSeek-R1 的 decode 里就是每颗 die 放一个专家。</em></p>
+<p><em>图 22-1 · 比值按“链路单向带宽 ÷ 每颗 die 的本地 HBM 带宽”算。比值大于 1（B200，两种口径都是）时，跨 die 读受远端 HBM 限制，和本地读一样快；比值小于 1（910C）时，应让计算在本地反复用大块权重，只在 die 之间传小的输入和结果。CloudMatrix384 在 DeepSeek-R1 的 decode 里就是每颗 die 放一个专家。</em></p>
 <p><strong>一句话</strong>：die 间链路带宽和本地 HBM 带宽之比决定计算放在哪有没有关系；比值小于 1 时，搬计算比搬权重划算。</p>
 <h3 id="gpu2026-11-24">第二步：主机到 GPU：上传一次，要复用多少次（2026-11-24）</h3>
 <p><strong>类比：从外地进一批货（PCIe），和从自家仓库取货（显存）。</strong> 进货慢得多；同一批货只用一次，大部分时间花在进货上；能用一百次，进货的时间就摊薄了。</p>
@@ -355,7 +355,7 @@ uv run pytest tests/test_ch22.py</code></p>
 <p><strong>代码里才看得到的 3 件事</strong>：</p>
 <ol>
 <li>32 GiB 是 <span class="arithmatex">\(2^{30}\)</span> 制，带宽是 <span class="arithmatex">\(10^9\)</span> 制，所以 B200 是 <span class="arithmatex">\(34.36 \times 10^9 / 4 \times 10^{12} = 8.59\)</span> ms。</li>
-<li>B200 的 NV-HBI 按原文保守处理：即使按每方向 5 TB/s，也高于 4 TB/s 的本地 HBM，所以跨 die 由远端 HBM 决定。</li>
+<li>代码里 B200 的 NV-HBI 按每方向 5 TB/s 保守处理，比值 <span class="arithmatex">\(5 / 4 = 1.25\)</span>；如果 10 TB/s 是单向带宽，比值就是 2.5。两种口径都高于 4 TB/s 的本地 HBM，所以跨 die 都由远端 HBM 决定，结果都是约 8.6 ms。</li>
 <li><code>edge_us</code> 的固定开销 <span class="arithmatex">\(\alpha\)</span> 取 2 μs 是机内 NVLink 的教学值（原书第 7 章同一取值）；跨机时 <span class="arithmatex">\(\alpha\)</span> 大一个数量级。</li>
 </ol>
 <p><strong>自己改一改</strong>（不影响练习答案）：</p>
@@ -365,7 +365,7 @@ uv run pytest tests/test_ch22.py</code></p>
 <li>扫 <span class="arithmatex">\(V\)</span> 从 1 KiB 到 64 MiB，画出 <code>edge_us</code> 在 A100 和 H100 上的曲线。</li>
 </ul><nav class="pager"><a href="21-memory-movement.html">← 第 21 章 · 存储层次与数据搬移：放得下、取得到、来得及</a><a href="23-architecture-evolution.html">第 23 章 · 架构演进与专用架构：每一代新增的东西，省掉了哪一笔 →</a></nav>
 </main></div>
-<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/ai-infra-from-constraints">github.com/wikieden/ai-infra-from-constraints</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a></footer>
+<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/ai-infra-from-constraints">github.com/wikieden/ai-infra-from-constraints</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
 <script>(function(){var d=document.documentElement,K=["s","m","l","xl"];
 function save(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
 var s=document.getElementById("ab-theme");if(s){s.value=d.dataset.theme||"";s.onchange=function(){if(s.value)d.dataset.theme=s.value;else delete d.dataset.theme;save("ab-theme",s.value)}}

@@ -149,10 +149,11 @@ jupyter lab ch51_pd_split.ipynb</code></pre><p>也可以下载后直接用 VS Co
 </table>
 <ul>
 <li><strong>prefill</strong>：8192 token 133.6 TFLOPs，只读一次约 15 GB 权重 → 计算受限。A100 <span class="arithmatex">\(133.6/156 = 0.856\)</span> s，H20 1.81 s。</li>
-<li><strong>decode</strong>：batch 32 一步，平均上下文 <span class="arithmatex">\(8192 + 512 = 8704\)</span>：读 15.1 GB 权重 + 41.1 GB KV，矩阵只有 0.65 TFLOPs → 带宽受限。A100 一步 55.1 ms（每秒约 580 次），H20 27.4 ms（1166 次）。</li>
+<li><strong>decode</strong>：batch 32 一步，平均上下文 <span class="arithmatex">\(8192 + 512 = 8704\)</span>：读 15.1 GB 权重 + 41.1 GB KV，矩阵只有 0.65 TFLOPs → 带宽受限。A100 一步 55.1 ms，即 <span class="arithmatex">\(32 / 0.0551 \approx 580\)</span> 个输出 token/s（约 18.1 次批量调用/s）；H20 一步 27.4 ms，约 1166 个输出 token/s（约 36.5 次批量调用/s）。</li>
 <li>每请求 D 的 GPU 秒 = <span class="arithmatex">\(1024 \times\)</span> 一步时间 ÷ 32：A100 1.764，H20 0.878。</li>
 </ul>
 <div class="arithmatex">\[d_P = \frac{L_{\mathrm{new}}}{r_P}, \qquad d_D = \frac{G - 1}{r_D}\]</div>
+<p><span class="arithmatex">\(r_D\)</span> 是<strong>批内所有请求合计</strong>的输出 token/s，不是批量调用/s：一次批量调用给每条请求各出一个 token，这次的 GPU 时间只计一次，再按输出 token 数分摊（原文 L154–L160，v1.1 更正了单位）。</p>
 <p>batch 32 生成到最后 KV 共 43.5 GB，加权重约 59.9 GB，两种卡都放得下。</p>
 <p><strong>一句话</strong>：prefill 看算力、decode 看带宽；H20 算力不到 A100 一半、带宽却翻倍，所以 H20 适合 D。</p>
 <h3 id="2026-11-24_2">第三步：同构分离不涨吞吐，换来稳定（2026-11-24）</h3>
@@ -173,7 +174,7 @@ jupyter lab ch51_pd_split.ipynb</code></pre><p>也可以下载后直接用 VS Co
 <tr>
 <th>卡</th>
 <th style="text-align: right;">P 能力（新 token/s）</th>
-<th style="text-align: right;">D 能力（调用/s）</th>
+<th style="text-align: right;">D 能力（输出 token/s，批内合计）</th>
 <th style="text-align: right;">每请求 P GPU 秒</th>
 <th style="text-align: right;">每请求 D GPU 秒</th>
 </tr>
@@ -416,7 +417,7 @@ uv run pytest tests/test_ch51.py</code></p>
 <li>给 <code>stage_gpu_s</code> 换一张"算力 400、带宽 3000"的假想卡，看它更适合哪边。</li>
 </ul><nav class="pager"><a href="50-distribution.html">← 第 50 章 · 计算与状态的分布方式：八张卡怎么接每秒 3.5 个请求</a><a href="52-af-split.html">第 52 章 · Attention–FFN 分离与异构执行：专家放 CPU 还是搬到 GPU →</a></nav>
 </main></div>
-<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/ai-infra-from-constraints">github.com/wikieden/ai-infra-from-constraints</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a></footer>
+<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/ai-infra-from-constraints">github.com/wikieden/ai-infra-from-constraints</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
 <script>(function(){var d=document.documentElement,K=["s","m","l","xl"];
 function save(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
 var s=document.getElementById("ab-theme");if(s){s.value=d.dataset.theme||"";s.onchange=function(){if(s.value)d.dataset.theme=s.value;else delete d.dataset.theme;save("ab-theme",s.value)}}

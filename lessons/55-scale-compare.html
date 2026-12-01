@@ -127,7 +127,7 @@ jupyter lab ch55_scale_compare.ipynb</code></pre><p>也可以下载后直接用 
 <p><strong>一句话</strong>：积压的消退速度是服务率减到达率；余量小，消退就慢。</p>
 <h3 id="2026-11-24_1">第二步：运行中迁移与重配置（2026-11-24）</h3>
 <p><strong>类比：搬家时房东还在住。</strong> 先把不动的家具搬走，人继续住；最后停一下，把这几天新添的东西一起搬走，再交钥匙。</p>
-<p>原文 L694–L712：迁走一张 H20 上的 D worker，32 条请求平均 8704 token，KV 约 <strong>41.1 GB</strong>；源端每秒 1166 次 decode，每次加 144 KiB，状态每秒只涨约 0.172 GB。</p>
+<p>原文 L694–L712：迁走一张 H20 上的 D worker，32 条请求平均 8704 token，KV 约 <strong>41.1 GB</strong>；源端每秒为批内请求合计输出约 1166 个 token，每个 token 追加 144 KiB 的 KV，状态每秒只涨约 0.172 GB。</p>
 <div class="arithmatex">\[t = \frac{V_0}{B_{\mathrm{copy}} - g}\]</div>
 <table>
 <thead>
@@ -433,7 +433,7 @@ uv run pytest tests/test_ch55.py</code></p>
 <li>把 <code>cost_per_k</code> 换成按 GPU 秒计费：每 GPU 秒 x 元，比较按小时预留与按用量。</li>
 </ul><nav class="pager"><a href="54-kv-routing.html">← 第 54 章 · KV 的分布、共享与请求路由：存哪一级、何时取回、发给谁</a><a href="56-training-budget.html">第 56 章 · 训练的容量与时间估算：100B token、30 天要几张卡 →</a></nav>
 </main></div>
-<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/ai-infra-from-constraints">github.com/wikieden/ai-infra-from-constraints</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a></footer>
+<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/ai-infra-from-constraints">github.com/wikieden/ai-infra-from-constraints</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
 <script>(function(){var d=document.documentElement,K=["s","m","l","xl"];
 function save(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
 var s=document.getElementById("ab-theme");if(s){s.value=d.dataset.theme||"";s.onchange=function(){if(s.value)d.dataset.theme=s.value;else delete d.dataset.theme;save("ab-theme",s.value)}}

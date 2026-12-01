@@ -134,6 +134,11 @@ jupyter lab ch49_serving_choice.ipynb</code></pre><p>也可以下载后直接用
 <p><strong>类比：车的油耗说明。</strong> 理论上一箱油跑 800 公里，实际每次起步、等红灯都耗油；把实测油耗记下来，下一次规划路线才准。</p>
 <p>原文 L642–L660：一条请求占用的 GPU 时间</p>
 <div class="arithmatex">\[t_{\mathrm{GPU}} = \frac{L}{r_P} + \frac{G - 1}{r_D}\]</div>
+<ul>
+<li><span class="arithmatex">\(L\)</span>：要新处理的输入 token 数；<span class="arithmatex">\(G\)</span>：输出 token 数，第一个由 prefill 产生，所以 decode 还要出 <span class="arithmatex">\(G - 1\)</span> 个。</li>
+<li><span class="arithmatex">\(r_P\)</span>：每秒处理多少个新输入 token。</li>
+<li><span class="arithmatex">\(r_D\)</span>：每秒输出多少个 token，<strong>把批内所有请求的输出加在一起算</strong>，不是每秒做多少次批量调用。batch 16、一轮 27.35 ms 时，<span class="arithmatex">\(r_D = 16 / 0.02735 \approx 585\)</span> 个输出 token/s，也就是每秒约 36.6 次批量调用（原文 L664，v1.1 更正了单位）。</li>
+</ul>
 <p>实验 8-1（RTX PRO 6000、2K、无共享前缀、关闭 CUDA Graph）：</p>
 <table>
 <thead>
@@ -265,7 +270,7 @@ jupyter lab ch49_serving_choice.ipynb</code></pre><p>也可以下载后直接用
 <blockquote>
 <p>作答记录：（待作答）</p>
 </blockquote>
-<p><strong>题 2</strong>（第三步）：prefill 速度 12,000 token/s、decode 速度 400 调用/s。一条请求输入 4096 新 token、输出 512 个，占多少 GPU 秒？</p>
+<p><strong>题 2</strong>（第三步）：prefill 速度 12,000 token/s、decode 速度 400 个输出 token/s（批内所有请求合计）。一条请求输入 4096 新 token、输出 512 个，占多少 GPU 秒？</p>
 <blockquote>
 <p>作答记录：（待作答）</p>
 </blockquote>
@@ -413,7 +418,7 @@ uv run pytest tests/test_ch49.py</code></p>
 <li>用 <code>goodput</code> 写一个到达率扫描，找有效吞吐开始下降的点。</li>
 </ul><nav class="pager"><a href="48-speculative.html">← 第 48 章 · 推测解码：一次验证，确定好几个 token</a><a href="50-distribution.html">第 50 章 · 计算与状态的分布方式：八张卡怎么接每秒 3.5 个请求 →</a></nav>
 </main></div>
-<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/ai-infra-from-constraints">github.com/wikieden/ai-infra-from-constraints</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a></footer>
+<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/ai-infra-from-constraints">github.com/wikieden/ai-infra-from-constraints</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
 <script>(function(){var d=document.documentElement,K=["s","m","l","xl"];
 function save(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
 var s=document.getElementById("ab-theme");if(s){s.value=d.dataset.theme||"";s.onchange=function(){if(s.value)d.dataset.theme=s.value;else delete d.dataset.theme;save("ab-theme",s.value)}}

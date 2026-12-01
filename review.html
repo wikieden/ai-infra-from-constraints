@@ -605,7 +605,7 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-
 <details>
 <summary>答案</summary>
 <p>闲时没用的能力存不到忙时。<span class="arithmatex">\(Q_{k+1} = \max(0, Q_k + A_k - \mu_k \Delta t)\)</span>；到达 <span class="arithmatex">\(\lambda_w\)</span> 连续 <span class="arithmatex">\(\tau\)</span> 秒高于处理率 <span class="arithmatex">\(\mu\)</span>：积压 <span class="arithmatex">\((\lambda_w - \mu)\tau\)</span>，排空 <span class="arithmatex">\((\lambda_w - \mu)\tau/\mu\)</span>。</p>
-<p>例题 3-1：两张 RTX PRO 6000 约 5,591 步/秒，后一分钟每秒来 7,471.2 步，积压约 112,792 步，停止后约 20.17 秒排空。</p>
+<p>例题 3-1：把两张 RTX PRO 6000 在均匀混合下估得的约 5,591 步/秒当成<strong>固定服务率</strong>，后一分钟每秒来 7,471.2 步，积压约 112,792 步，停止后约 20.17 秒排空。它不是各时间窗的带宽上界：请求组成变了，平均上下文和要读的 KV 就变，上界要重算。</p>
 <p>口诀：闲时的力气存不到忙时，超出乘时长就是积压。</p>
 </details>
 <h3 id="i52-kv">I52 · KV 池满时，排队等的是什么？</h3>
@@ -849,7 +849,7 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-
 <p>来源：<a href="lessons/22-package-interconnect.html">第 22 章</a> · 加入 2026-11-24 · 复习记录：</p>
 <details>
 <summary>答案</summary>
-<p>看链路 / 本地带宽比。B200：NV-HBI 10 TB/s，本地 4 TB/s，比 2.5，读两侧各 32 GiB 都约 8.6 ms。910C：链路每方向 270 GB/s、本地 1.6 TB/s，比约 0.17；计算集中在 die 0 跨 die 读要约 127 ms，就地计算各 21.5 ms，链路只传 64 MiB（约 0.25 ms）。</p>
+<p>看链路 / 本地带宽比。要用链路的<strong>单向</strong>带宽。B200：NV-HBI 10 TB/s，本地 4 TB/s；10 TB/s 若是单向，比值 2.5，若是双向合计（每方向 5 TB/s），比值 1.25。两种都大于 1，所以读两侧各 32 GiB 都约 8.6 ms。910C：链路每方向 270 GB/s、本地 1.6 TB/s，比约 0.17；计算集中在 die 0 跨 die 读要约 127 ms，就地计算各 21.5 ms，链路只传 64 MiB（约 0.25 ms）。</p>
 <p>口诀：路比出货口宽在哪干都一样，路窄就在货边干。</p>
 </details>
 <h3 id="i84-rtx-4090-64-mib">I84 · RTX 4090 上传 64 MiB 和从显存读一次各多久？至少复用几次才不亏？</h3>
@@ -1973,7 +1973,7 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-
 <p>云端不含上传也要 11.6 s，永远追不上附近；期限要上行 ≥ 128/33.4 ≈ 3.8 Mbit/s（4 → 43.6 s，3.5 → 48.2 s 超）。速率波动：十轮 6 + 十轮 10 要 28.7 s &gt; 全程 8 的 27.6 s。断连重连 1 s：保留九轮 34.2 s，丢十轮 48.3 s 超期。</p>
 </details>
 </main>
-<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/ai-infra-from-constraints">github.com/wikieden/ai-infra-from-constraints</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a></footer>
+<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/ai-infra-from-constraints">github.com/wikieden/ai-infra-from-constraints</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
 <script>(function(){var d=document.documentElement,K=["s","m","l","xl"];
 function save(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
 var s=document.getElementById("ab-theme");if(s){s.value=d.dataset.theme||"";s.onchange=function(){if(s.value)d.dataset.theme=s.value;else delete d.dataset.theme;save("ab-theme",s.value)}}
