@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 64 章 · 模型服务的选择、成本与扩容：按成功任务算账 · 从约束推导 AI Infra</title>
+<meta name="description" content="思考 token 砍到十分之一，成本为什么只降 28%？前缀缓存第几次访问就回本？单价贵一倍的模型什么时候反而更便宜？自建、按量、订阅在多少用量处换手？一项任务的完整成本怎么算（失败的尝试也要算）？代码修复平台最后选哪种服务和环境方案才能 24 秒内完成且最省？">
+<link rel="canonical" href="https://wikieden.github.io/ai-infra-from-constraints/lessons/64-service-cost.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 64 章 · 模型服务的选择、成本与扩容：按成功任务算账 · 从约束推导 AI Infra">
+<meta property="og:description" content="思考 token 砍到十分之一，成本为什么只降 28%？前缀缓存第几次访问就回本？单价贵一倍的模型什么时候反而更便宜？自建、按量、订阅在多少用量处换手？一项任务的完整成本怎么算（失败的尝试也要算）？代码修复平台最后选哪种服务和环境方案才能 24 秒内完成且最省？">
+<meta property="og:url" content="https://wikieden.github.io/ai-infra-from-constraints/lessons/64-service-cost.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 64 章 · 模型服务的选择、成本与扩容：按成功任务算账 · 从约束推导 AI Infra">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
+<meta name="twitter:title" content="第 64 章 · 模型服务的选择、成本与扩容：按成功任务算账 · 从约束推导 AI Infra">
+<meta name="twitter:description" content="思考 token 砍到十分之一，成本为什么只降 28%？前缀缓存第几次访问就回本？单价贵一倍的模型什么时候反而更便宜？自建、按量、订阅在多少用量处换手？一项任务的完整成本怎么算（失败的尝试也要算）？代码修复平台最后选哪种服务和环境方案才能 24 秒内完成且最省？">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}

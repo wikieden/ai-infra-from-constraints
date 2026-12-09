@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 52 章 · Attention–FFN 分离与异构执行：专家放 CPU 还是搬到 GPU · 从约束推导 AI Infra</title>
+<meta name="description" content="MoE 的专家权重大多放在主存时，是把 36 MiB 权重搬给 GPU 算，还是让 CPU 就地算、只传激活？每个专家收到几个 token 时两条路换手？CPU 用 AVX-512 还是 AMX 为什么能把交点从 72 推到 689？一批 64 个 token 会碰到多少个专家？">
+<link rel="canonical" href="https://wikieden.github.io/ai-infra-from-constraints/lessons/52-af-split.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 52 章 · Attention–FFN 分离与异构执行：专家放 CPU 还是搬到 GPU · 从约束推导 AI Infra">
+<meta property="og:description" content="MoE 的专家权重大多放在主存时，是把 36 MiB 权重搬给 GPU 算，还是让 CPU 就地算、只传激活？每个专家收到几个 token 时两条路换手？CPU 用 AVX-512 还是 AMX 为什么能把交点从 72 推到 689？一批 64 个 token 会碰到多少个专家？">
+<meta property="og:url" content="https://wikieden.github.io/ai-infra-from-constraints/lessons/52-af-split.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 52 章 · Attention–FFN 分离与异构执行：专家放 CPU 还是搬到 GPU · 从约束推导 AI Infra">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
+<meta name="twitter:title" content="第 52 章 · Attention–FFN 分离与异构执行：专家放 CPU 还是搬到 GPU · 从约束推导 AI Infra">
+<meta name="twitter:description" content="MoE 的专家权重大多放在主存时，是把 36 MiB 权重搬给 GPU 算，还是让 CPU 就地算、只传激活？每个专家收到几个 token 时两条路换手？CPU 用 AVX-512 还是 AMX 为什么能把交点从 72 推到 689？一批 64 个 token 会碰到多少个专家？">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}

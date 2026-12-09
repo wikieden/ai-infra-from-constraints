@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 08 章 · 自回归生成的资源账：存一次的、每步读的、用完就扔的 · 从约束推导 AI Infra</title>
+<meta name="description" content="一个请求从头生成到尾，权重、KV、临时数据各占多少、读多少？batch 加到多少，读 KV 就比读权重还多？为什么一个请求结束时只存了 1.27 GiB 的 KV，过程中却读了 1224 GiB？">
+<link rel="canonical" href="https://wikieden.github.io/ai-infra-from-constraints/lessons/08-generation-budget.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 08 章 · 自回归生成的资源账：存一次的、每步读的、用完就扔的 · 从约束推导 AI Infra">
+<meta property="og:description" content="一个请求从头生成到尾，权重、KV、临时数据各占多少、读多少？batch 加到多少，读 KV 就比读权重还多？为什么一个请求结束时只存了 1.27 GiB 的 KV，过程中却读了 1224 GiB？">
+<meta property="og:url" content="https://wikieden.github.io/ai-infra-from-constraints/lessons/08-generation-budget.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 08 章 · 自回归生成的资源账：存一次的、每步读的、用完就扔的 · 从约束推导 AI Infra">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
+<meta name="twitter:title" content="第 08 章 · 自回归生成的资源账：存一次的、每步读的、用完就扔的 · 从约束推导 AI Infra">
+<meta name="twitter:description" content="一个请求从头生成到尾，权重、KV、临时数据各占多少、读多少？batch 加到多少，读 KV 就比读权重还多？为什么一个请求结束时只存了 1.27 GiB 的 KV，过程中却读了 1224 GiB？">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}

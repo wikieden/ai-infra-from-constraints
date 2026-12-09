@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 05 章 · 用几个数字估算一次模型执行：算和读各要多久，实测为什么达不到 · 从约束推导 AI Infra</title>
+<meta name="description" content="一张 H100 能不能让 70B 模型 10 ms 生成一个 token？算力翻倍和带宽翻倍，哪个有用？把 8 个请求凑一批，为什么吞吐涨了、每个人的等待却没缩短？实测比算出来的下界慢三倍，差距从哪来？">
+<link rel="canonical" href="https://wikieden.github.io/ai-infra-from-constraints/lessons/05-estimate.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 05 章 · 用几个数字估算一次模型执行：算和读各要多久，实测为什么达不到 · 从约束推导 AI Infra">
+<meta property="og:description" content="一张 H100 能不能让 70B 模型 10 ms 生成一个 token？算力翻倍和带宽翻倍，哪个有用？把 8 个请求凑一批，为什么吞吐涨了、每个人的等待却没缩短？实测比算出来的下界慢三倍，差距从哪来？">
+<meta property="og:url" content="https://wikieden.github.io/ai-infra-from-constraints/lessons/05-estimate.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 05 章 · 用几个数字估算一次模型执行：算和读各要多久，实测为什么达不到 · 从约束推导 AI Infra">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
+<meta name="twitter:title" content="第 05 章 · 用几个数字估算一次模型执行：算和读各要多久，实测为什么达不到 · 从约束推导 AI Infra">
+<meta name="twitter:description" content="一张 H100 能不能让 70B 模型 10 ms 生成一个 token？算力翻倍和带宽翻倍，哪个有用？把 8 个请求凑一批，为什么吞吐涨了、每个人的等待却没缩短？实测比算出来的下界慢三倍，差距从哪来？">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}

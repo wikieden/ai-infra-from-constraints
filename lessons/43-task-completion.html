@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 43 章 · 从通信改进到任务完成：先看谁晚到，再看能藏多少 · 从约束推导 AI Infra</title>
+<meta name="description" content="通信快了一倍，训练步为什么几乎没变？一个参与者晚到 25 ms，为什么全组都晚 25 ms？梯度在计算结束前就绪，通信能藏掉多少？训练和低并发推理该先优化带宽还是启动？固定 1024 张卡，超节点从 8 卡变 256 卡，吞吐和故障恢复怎么变？">
+<link rel="canonical" href="https://wikieden.github.io/ai-infra-from-constraints/lessons/43-task-completion.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 43 章 · 从通信改进到任务完成：先看谁晚到，再看能藏多少 · 从约束推导 AI Infra">
+<meta property="og:description" content="通信快了一倍，训练步为什么几乎没变？一个参与者晚到 25 ms，为什么全组都晚 25 ms？梯度在计算结束前就绪，通信能藏掉多少？训练和低并发推理该先优化带宽还是启动？固定 1024 张卡，超节点从 8 卡变 256 卡，吞吐和故障恢复怎么变？">
+<meta property="og:url" content="https://wikieden.github.io/ai-infra-from-constraints/lessons/43-task-completion.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 43 章 · 从通信改进到任务完成：先看谁晚到，再看能藏多少 · 从约束推导 AI Infra">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
+<meta name="twitter:title" content="第 43 章 · 从通信改进到任务完成：先看谁晚到，再看能藏多少 · 从约束推导 AI Infra">
+<meta name="twitter:description" content="通信快了一倍，训练步为什么几乎没变？一个参与者晚到 25 ms，为什么全组都晚 25 ms？梯度在计算结束前就绪，通信能藏掉多少？训练和低并发推理该先优化带宽还是启动？固定 1024 张卡，超节点从 8 卡变 256 卡，吞吐和故障恢复怎么变？">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}

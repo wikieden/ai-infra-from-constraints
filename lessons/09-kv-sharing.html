@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 09 章 · KV 怎么变小 ①：头共享与潜变量压缩 · 从约束推导 AI Infra</title>
+<meta name="description" content="KV 缓存太大，有哪两种&quot;直接给每个 token 瘦身&quot;的办法？GQA、MQA 省了什么、没省什么？MLA 为什么能只存一个 512 维的小向量，还算出同样的注意力？">
+<link rel="canonical" href="https://wikieden.github.io/ai-infra-from-constraints/lessons/09-kv-sharing.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 09 章 · KV 怎么变小 ①：头共享与潜变量压缩 · 从约束推导 AI Infra">
+<meta property="og:description" content="KV 缓存太大，有哪两种&quot;直接给每个 token 瘦身&quot;的办法？GQA、MQA 省了什么、没省什么？MLA 为什么能只存一个 512 维的小向量，还算出同样的注意力？">
+<meta property="og:url" content="https://wikieden.github.io/ai-infra-from-constraints/lessons/09-kv-sharing.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 09 章 · KV 怎么变小 ①：头共享与潜变量压缩 · 从约束推导 AI Infra">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
+<meta name="twitter:title" content="第 09 章 · KV 怎么变小 ①：头共享与潜变量压缩 · 从约束推导 AI Infra">
+<meta name="twitter:description" content="KV 缓存太大，有哪两种&quot;直接给每个 token 瘦身&quot;的办法？GQA、MQA 省了什么、没省什么？MLA 为什么能只存一个 512 维的小向量，还算出同样的注意力？">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}

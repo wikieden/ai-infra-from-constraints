@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 61 章 · 从系统方案到期限与硬件选择：32 卡还是 48 卡 · 从约束推导 AI Infra</title>
+<meta name="description" content="把容量、每步时间、保存恢复和计划停顿加起来，32 卡和 48 卡各多少天完成？48 卡每步还剩多少余量，通信最多能露多少？32 卡要把效率提到多少才赶得上？八卡共用一张网卡为什么把按期完成押在了重叠上？换硬件时怎么用 Amdahl 判断值不值？1T 模型、20T token，16,384 张卡要多少天？">
+<link rel="canonical" href="https://wikieden.github.io/ai-infra-from-constraints/lessons/61-training-choice.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 61 章 · 从系统方案到期限与硬件选择：32 卡还是 48 卡 · 从约束推导 AI Infra">
+<meta property="og:description" content="把容量、每步时间、保存恢复和计划停顿加起来，32 卡和 48 卡各多少天完成？48 卡每步还剩多少余量，通信最多能露多少？32 卡要把效率提到多少才赶得上？八卡共用一张网卡为什么把按期完成押在了重叠上？换硬件时怎么用 Amdahl 判断值不值？1T 模型、20T token，16,384 张卡要多少天？">
+<meta property="og:url" content="https://wikieden.github.io/ai-infra-from-constraints/lessons/61-training-choice.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 61 章 · 从系统方案到期限与硬件选择：32 卡还是 48 卡 · 从约束推导 AI Infra">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
+<meta name="twitter:title" content="第 61 章 · 从系统方案到期限与硬件选择：32 卡还是 48 卡 · 从约束推导 AI Infra">
+<meta name="twitter:description" content="把容量、每步时间、保存恢复和计划停顿加起来，32 卡和 48 卡各多少天完成？48 卡每步还剩多少余量，通信最多能露多少？32 卡要把效率提到多少才赶得上？八卡共用一张网卡为什么把按期完成押在了重叠上？换硬件时怎么用 Amdahl 判断值不值？1T 模型、20T token，16,384 张卡要多少天？">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}

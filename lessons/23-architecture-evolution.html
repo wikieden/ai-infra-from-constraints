@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 23 章 · 架构演进与专用架构：每一代新增的东西，省掉了哪一笔 · 从约束推导 AI Infra</title>
+<meta name="description" content="Tensor Core、BF16、FP4、TMA、统一内存，这些新增的东西各自让哪一项时间变短？为什么同一项改进对大 batch 很有用、对单行调用几乎没用？把权重放到片上 SRAM 或只读 ROM，又换来了什么代价？">
+<link rel="canonical" href="https://wikieden.github.io/ai-infra-from-constraints/lessons/23-architecture-evolution.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 23 章 · 架构演进与专用架构：每一代新增的东西，省掉了哪一笔 · 从约束推导 AI Infra">
+<meta property="og:description" content="Tensor Core、BF16、FP4、TMA、统一内存，这些新增的东西各自让哪一项时间变短？为什么同一项改进对大 batch 很有用、对单行调用几乎没用？把权重放到片上 SRAM 或只读 ROM，又换来了什么代价？">
+<meta property="og:url" content="https://wikieden.github.io/ai-infra-from-constraints/lessons/23-architecture-evolution.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 23 章 · 架构演进与专用架构：每一代新增的东西，省掉了哪一笔 · 从约束推导 AI Infra">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
+<meta name="twitter:title" content="第 23 章 · 架构演进与专用架构：每一代新增的东西，省掉了哪一笔 · 从约束推导 AI Infra">
+<meta name="twitter:description" content="Tensor Core、BF16、FP4、TMA、统一内存，这些新增的东西各自让哪一项时间变短？为什么同一项改进对大 batch 很有用、对单行调用几乎没用？把权重放到片上 SRAM 或只读 ROM，又换来了什么代价？">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}

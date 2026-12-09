@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 54 章 · KV 的分布、共享与请求路由：存哪一级、何时取回、发给谁 · 从约束推导 AI Infra</title>
+<meta name="description" content="两份 KV 什么时候能互相替代？目录和对象为什么要分开？一份 8K 前缀放在 HBM、主机内存、SSD、远端池，取回各要多久，各能留多久？保存后取回什么时候比重算快？逐层预加载为什么还要预先读 14 层？SSD 的写入寿命为什么只允许写 3% 的新 KV？缓存在忙的机器上、空闲的机器没缓存，请求该发给谁？">
+<link rel="canonical" href="https://wikieden.github.io/ai-infra-from-constraints/lessons/54-kv-routing.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 54 章 · KV 的分布、共享与请求路由：存哪一级、何时取回、发给谁 · 从约束推导 AI Infra">
+<meta property="og:description" content="两份 KV 什么时候能互相替代？目录和对象为什么要分开？一份 8K 前缀放在 HBM、主机内存、SSD、远端池，取回各要多久，各能留多久？保存后取回什么时候比重算快？逐层预加载为什么还要预先读 14 层？SSD 的写入寿命为什么只允许写 3% 的新 KV？缓存在忙的机器上、空闲的机器没缓存，请求该发给谁？">
+<meta property="og:url" content="https://wikieden.github.io/ai-infra-from-constraints/lessons/54-kv-routing.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 54 章 · KV 的分布、共享与请求路由：存哪一级、何时取回、发给谁 · 从约束推导 AI Infra">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
+<meta name="twitter:title" content="第 54 章 · KV 的分布、共享与请求路由：存哪一级、何时取回、发给谁 · 从约束推导 AI Infra">
+<meta name="twitter:description" content="两份 KV 什么时候能互相替代？目录和对象为什么要分开？一份 8K 前缀放在 HBM、主机内存、SSD、远端池，取回各要多久，各能留多久？保存后取回什么时候比重算快？逐层预加载为什么还要预先读 14 层？SSD 的写入寿命为什么只允许写 3% 的新 KV？缓存在忙的机器上、空闲的机器没缓存，请求该发给谁？">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}

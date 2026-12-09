@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 51 章 · Prefill–Decode 分离与资源配比：A100 做输入，H20 做生成 · 从约束推导 AI Infra</title>
+<meta name="description" content="P 交给 D 的上下文 KV 有多大、传多久？两种卡的 prefill、decode 能力怎么从数据表推出来？八张同型 A100 分离后为什么反而少 7% 吞吐？四张 A100 做 P、四张 H20 做 D 为什么能从 3.02 升到 4.55 请求/s？前缀命中、输出变短时，配比怎么跟着变？">
+<link rel="canonical" href="https://wikieden.github.io/ai-infra-from-constraints/lessons/51-pd-split.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 51 章 · Prefill–Decode 分离与资源配比：A100 做输入，H20 做生成 · 从约束推导 AI Infra">
+<meta property="og:description" content="P 交给 D 的上下文 KV 有多大、传多久？两种卡的 prefill、decode 能力怎么从数据表推出来？八张同型 A100 分离后为什么反而少 7% 吞吐？四张 A100 做 P、四张 H20 做 D 为什么能从 3.02 升到 4.55 请求/s？前缀命中、输出变短时，配比怎么跟着变？">
+<meta property="og:url" content="https://wikieden.github.io/ai-infra-from-constraints/lessons/51-pd-split.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 51 章 · Prefill–Decode 分离与资源配比：A100 做输入，H20 做生成 · 从约束推导 AI Infra">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
+<meta name="twitter:title" content="第 51 章 · Prefill–Decode 分离与资源配比：A100 做输入，H20 做生成 · 从约束推导 AI Infra">
+<meta name="twitter:description" content="P 交给 D 的上下文 KV 有多大、传多久？两种卡的 prefill、decode 能力怎么从数据表推出来？八张同型 A100 分离后为什么反而少 7% 吞吐？四张 A100 做 P、四张 H20 做 D 为什么能从 3.02 升到 4.55 请求/s？前缀命中、输出变短时，配比怎么跟着变？">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}

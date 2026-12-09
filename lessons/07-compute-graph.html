@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 07 章 · 计算图与张量结构：一个 token 经过一层要算多少 · 从约束推导 AI Infra</title>
+<meta name="description" content="Transformer 处理已知输入时，哪些计算能同时做、哪些必须等？Qwen3-8B 一层里有哪些矩阵，各有多大？处理 m 个 token、读 S 个旧 token 的上下文，一次前向要多少 FLOPs？">
+<link rel="canonical" href="https://wikieden.github.io/ai-infra-from-constraints/lessons/07-compute-graph.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 07 章 · 计算图与张量结构：一个 token 经过一层要算多少 · 从约束推导 AI Infra">
+<meta property="og:description" content="Transformer 处理已知输入时，哪些计算能同时做、哪些必须等？Qwen3-8B 一层里有哪些矩阵，各有多大？处理 m 个 token、读 S 个旧 token 的上下文，一次前向要多少 FLOPs？">
+<meta property="og:url" content="https://wikieden.github.io/ai-infra-from-constraints/lessons/07-compute-graph.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 07 章 · 计算图与张量结构：一个 token 经过一层要算多少 · 从约束推导 AI Infra">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
+<meta name="twitter:title" content="第 07 章 · 计算图与张量结构：一个 token 经过一层要算多少 · 从约束推导 AI Infra">
+<meta name="twitter:description" content="Transformer 处理已知输入时，哪些计算能同时做、哪些必须等？Qwen3-8B 一层里有哪些矩阵，各有多大？处理 m 个 token、读 S 个旧 token 的上下文，一次前向要多少 FLOPs？">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}

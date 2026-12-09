@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 65 章 · 从模型运行时间到完整交互时间：模型 0.3 秒，用户等 12.8 秒 · 从约束推导 AI Infra</title>
+<meta name="description" content="一张图交给云端精修，模型只跑 0.3 秒，用户为什么要等 12.8 秒？把模型加速十倍和把输入压一半，哪个更值？实时语音为什么平均带宽够也会卡顿？截图 Agent 压缩截图能省多少，最多能多出几轮纠错？一部旗舰手机跑 8B 模型每秒能出几个 token、能放多长上下文、耗多少电？">
+<link rel="canonical" href="https://wikieden.github.io/ai-infra-from-constraints/lessons/65-interaction-time.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 65 章 · 从模型运行时间到完整交互时间：模型 0.3 秒，用户等 12.8 秒 · 从约束推导 AI Infra">
+<meta property="og:description" content="一张图交给云端精修，模型只跑 0.3 秒，用户为什么要等 12.8 秒？把模型加速十倍和把输入压一半，哪个更值？实时语音为什么平均带宽够也会卡顿？截图 Agent 压缩截图能省多少，最多能多出几轮纠错？一部旗舰手机跑 8B 模型每秒能出几个 token、能放多长上下文、耗多少电？">
+<meta property="og:url" content="https://wikieden.github.io/ai-infra-from-constraints/lessons/65-interaction-time.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 65 章 · 从模型运行时间到完整交互时间：模型 0.3 秒，用户等 12.8 秒 · 从约束推导 AI Infra">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
+<meta name="twitter:title" content="第 65 章 · 从模型运行时间到完整交互时间：模型 0.3 秒，用户等 12.8 秒 · 从约束推导 AI Infra">
+<meta name="twitter:description" content="一张图交给云端精修，模型只跑 0.3 秒，用户为什么要等 12.8 秒？把模型加速十倍和把输入压一半，哪个更值？实时语音为什么平均带宽够也会卡顿？截图 Agent 压缩截图能省多少，最多能多出几轮纠错？一部旗舰手机跑 8B 模型每秒能出几个 token、能放多长上下文、耗多少电？">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}

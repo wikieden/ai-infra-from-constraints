@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 50 章 · 计算与状态的分布方式：八张卡怎么接每秒 3.5 个请求 · 从约束推导 AI Infra</title>
+<meta name="description" content="一台四张 A100、一台四张 H20，每秒来 3.5 个 8K 输入、1025 输出的请求，八张卡各跑一份完整模型够不够？&quot;资源数 × 占用秒数&quot;怎么算出缺口？完整副本、PD 分离、AF 分离、共享 KV 各改变系统的哪一部分？工具调用等 10 秒时，GPU 闲着，KV 为什么还占着？">
+<link rel="canonical" href="https://wikieden.github.io/ai-infra-from-constraints/lessons/50-distribution.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 50 章 · 计算与状态的分布方式：八张卡怎么接每秒 3.5 个请求 · 从约束推导 AI Infra">
+<meta property="og:description" content="一台四张 A100、一台四张 H20，每秒来 3.5 个 8K 输入、1025 输出的请求，八张卡各跑一份完整模型够不够？&quot;资源数 × 占用秒数&quot;怎么算出缺口？完整副本、PD 分离、AF 分离、共享 KV 各改变系统的哪一部分？工具调用等 10 秒时，GPU 闲着，KV 为什么还占着？">
+<meta property="og:url" content="https://wikieden.github.io/ai-infra-from-constraints/lessons/50-distribution.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 50 章 · 计算与状态的分布方式：八张卡怎么接每秒 3.5 个请求 · 从约束推导 AI Infra">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
+<meta name="twitter:title" content="第 50 章 · 计算与状态的分布方式：八张卡怎么接每秒 3.5 个请求 · 从约束推导 AI Infra">
+<meta name="twitter:description" content="一台四张 A100、一台四张 H20，每秒来 3.5 个 8K 输入、1025 输出的请求，八张卡各跑一份完整模型够不够？&quot;资源数 × 占用秒数&quot;怎么算出缺口？完整副本、PD 分离、AF 分离、共享 KV 各改变系统的哪一部分？工具调用等 10 秒时，GPU 闲着，KV 为什么还占着？">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
