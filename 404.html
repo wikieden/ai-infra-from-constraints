@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404 · 从约束推导 AI Infra</title>
+<base href="https://wikieden.github.io/ai-infra-from-constraints/"><meta name="robots" content="noindex"><meta name="description" content="页面不存在">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
+<style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
+:root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#161513;--fg:#ebe6da;--mute:#a39d90;--line:#2f2c27;--card:#1c1b18;--acc:#e0896d;--acc2:#7fb0d8;--code:#23211d;--quote:#201e1a}}
+:root[data-theme="light"]{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0}
+:root[data-theme="dark"]{--bg:#161513;--fg:#ebe6da;--mute:#a39d90;--line:#2f2c27;--card:#1c1b18;--acc:#e0896d;--acc2:#7fb0d8;--code:#23211d;--quote:#201e1a}
+:root[data-theme="sepia"]{--bg:#f4ecdc;--fg:#3b3127;--mute:#7a6a58;--line:#e0d3ba;--card:#faf4e8;--acc:#9c4a26;--acc2:#3d6a8a;--code:#ebe0c9;--quote:#efe5d2}
+:root[data-theme="green"]{--bg:#e3eddf;--fg:#22301f;--mute:#566650;--line:#c9d8c3;--card:#eef5eb;--acc:#8a3f22;--acc2:#2e6b4f;--code:#d6e4d0;--quote:#dae7d5}
+:root[data-theme="navy"]{--bg:#0f1a2b;--fg:#dde6f3;--mute:#93a4bd;--line:#23324a;--card:#15233a;--acc:#f0a07a;--acc2:#6cc4ff;--code:#1a2a44;--quote:#16243b}
+:root[data-fs="s"]{--fs:15px}
+:root[data-fs="m"]{--fs:16px}
+:root[data-fs="l"]{--fs:18px}
+:root[data-fs="xl"]{--fs:20px}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--fs)/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;font-size:14px}
+header.top .brand{font-weight:600;color:var(--fg);text-decoration:none;margin-right:auto}
+header.top a{text-decoration:none}
+.prefs{display:inline-flex;gap:4px;align-items:center}
+.prefs button,.prefs select,#nav-toggle{font:inherit;font-size:13px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:24px 16px 72px;overflow-wrap:anywhere}
+h1{font-size:1.75em;line-height:1.35;margin:8px 0 16px} h2{font-size:1.375em;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)} h3{font-size:1.125em;margin:28px 0 8px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1180px;margin:0 auto}
+.layout main{margin:0;max-width:880px}
+nav.side{position:sticky;top:49px;align-self:start;max-height:calc(100vh - 49px);overflow-y:auto;padding:20px 8px 40px 16px;border-right:1px solid var(--line);font-size:14px;line-height:1.5}
+nav.side .h{font-weight:600;color:var(--mute);margin:4px 8px 8px;font-size:13px}
+nav.side a{display:block;padding:5px 8px;border-radius:6px;color:var(--fg);text-decoration:none}
+nav.side a:hover{background:var(--code)} nav.side a.cur{background:var(--quote);color:var(--acc);font-weight:600}
+nav.side a .n{color:var(--mute);margin-right:6px;font-variant-numeric:tabular-nums}
+#nav-toggle{display:none}
+@media (max-width:960px){.layout{display:block} nav.side{display:none;position:fixed;z-index:6;top:49px;left:0;bottom:0;width:min(300px,85vw);max-height:none;background:var(--bg);box-shadow:2px 0 12px rgba(0,0,0,.2)} nav.side.open{display:block} #nav-toggle{display:inline-block}}
+.run{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin:4px 0 12px}
+.run details{flex-basis:100%;margin:6px 0 0;font-size:.94em}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+blockquote{margin:16px 0;padding:10px 16px;background:var(--quote);border-left:3px solid var(--acc);border-radius:4px;color:var(--mute)}
+blockquote p{margin:4px 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto} pre code{padding:0;background:none}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;margin:12px 0;font-size:.94em}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--code)}
+details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
+details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--acc)} .card img{border:0;border-bottom:1px solid var(--line);border-radius:0;aspect-ratio:16/10;object-fit:contain;width:100%}
+.card .no{color:var(--mute);font-size:13px;padding:8px 12px 0} .card .t{padding:0 12px 12px;font-weight:500;line-height:1.5}
+.lead{font-size:1.06em;color:var(--mute)}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+.layout.has-toc{grid-template-columns:250px minmax(0,1fr) 210px;max-width:1340px}
+aside.otoc{position:sticky;top:49px;align-self:start;max-height:calc(100vh - 49px);overflow-y:auto;padding:28px 14px 40px 16px;border-left:1px solid var(--line);font-size:13px;line-height:1.5}
+aside.otoc .h{font-weight:600;color:var(--mute);font-size:12px;letter-spacing:.08em;margin:0 0 8px}
+aside.otoc a{display:block;padding:3px 0 3px 10px;color:var(--mute);text-decoration:none;border-left:2px solid transparent;margin-left:-2px}
+aside.otoc a:hover{color:var(--acc)} aside.otoc a.on{color:var(--acc);border-left-color:var(--acc)}
+aside.otoc .sep{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+@media (max-width:1240px){.layout.has-toc{grid-template-columns:250px minmax(0,1fr)} aside.otoc{display:none}}
+main>h1+blockquote,main>h1+.run+blockquote{border-left:0;border-top:1px solid var(--fg);border-bottom:1px solid var(--line);padding:10px 0;font-size:.95em}
+nav.side a.cur{background:none;box-shadow:inset 2px 0 0 var(--acc);border-radius:0}
+
+body{font-family:var(--sans)}
+h1,h2,h3,header.top .brand{font-family:var(--serif)}
+h1{font-weight:700;letter-spacing:-.005em}
+h2{border-top:0;border-bottom:1px solid var(--line);padding:0 0 6px}
+.kick{font:600 12px/1.4 var(--sans);letter-spacing:.12em;color:var(--acc);text-transform:uppercase}
+.btn{border-radius:3px}
+.btn.p{background:var(--acc);color:var(--bg)!important}
+blockquote{background:none;border-left:2px solid var(--acc);border-radius:0}
+details{border-radius:4px}
+.card{border-radius:4px}
+.tag{display:inline-block;font:500 11.5px/1.5 var(--sans);padding:0 8px;border-radius:2px;border:1px solid var(--line);color:var(--mute);margin-right:4px;vertical-align:1px}
+.tag.hot{border-color:var(--acc);color:var(--acc)} .tag.focus{border-color:var(--acc2);color:var(--acc2)}
+
+.wk-nav{background:var(--card);border-bottom:1px solid var(--line);font-size:13px;line-height:1.4}
+.wk-nav .wk-in{max-width:1180px;margin:0 auto;padding:6px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.wk-nav a{color:var(--fg);text-decoration:none}
+.wk-nav a:hover{color:var(--acc)}
+.wk-nav .wk-home{font-weight:700;letter-spacing:.02em}
+.wk-nav .wk-home::before{content:"◆ ";color:var(--acc)}
+.wk-nav .wk-links{display:flex;flex-wrap:wrap;gap:2px 12px}
+.wk-nav .wk-links a.on{color:var(--acc);font-weight:600}
+.wk-nav .wk-crumbs{color:var(--mute);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 160px}
+.wk-nav .wk-crumbs a{color:var(--mute)} .wk-nav .wk-crumbs a:hover{color:var(--acc)}
+.wk-nav .wk-crumbs .sep{margin:0 5px;opacity:.6}
+.wk-gh{display:inline-flex;gap:6px;align-items:center;margin-left:auto}
+.wk-gh img{display:block;height:20px;border:0;border-radius:0;background:none}
+.wk-foot{max-width:860px;margin:32px auto 8px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);
+ display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:14px}
+.wk-foot .wk-q{font-weight:600;margin-right:4px}
+.wk-foot a{text-decoration:none}
+.wk-foot .wk-gh{margin-left:0}
+@media (max-width:640px){.wk-nav .wk-crumbs{flex-basis:100%;order:3}.wk-gh{margin-left:0}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</head><body>
+<nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/#sites">研究</a><a href="https://wikieden.github.io/#projects">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><a href="index.html">从约束推导 AI Infra</a><span class="sep">/</span><span>404</span></span><span class="wk-gh"><a href="https://github.com/wikieden/ai-infra-from-constraints" title="在 GitHub 上给 ai-infra-from-constraints 点星"><img src="https://img.shields.io/github/stars/wikieden/ai-infra-from-constraints?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
+<header class="top"><div class="in">
+<a class="brand" href="index.html">从约束推导 AI Infra</a>
+<a href="lessons/index.html">讲义目录</a>
+<a href="animations/index.html">动画</a>
+<a href="review.html">复习卡片</a>
+<a href="lessons/appendix-glossary.html">缩写表</a>
+<a href="https://wikieden.github.io/ai-books/glossary.html">全局词汇</a>
+<a href="https://wikieden.github.io/ai-books/routes/">学习路线</a>
+<a href="https://wikieden.github.io/ai-books/">← 全部讲义书</a>
+<span class="prefs" title="字号与主题"><button type="button" data-fs-step="-1" aria-label="字号变小">A−</button><button type="button" data-fs-step="1" aria-label="字号变大">A+</button><select id="ab-theme" aria-label="主题色"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option><option value="sepia">米黄护眼</option><option value="green">豆沙绿护眼</option><option value="navy">夜蓝</option></select></span>
+</div></header>
+<main>
+<style>.nf{padding:40px 0 24px}.nf h1{margin:8px 0 12px}.nf .en{color:var(--mute);font-size:14px}
+.nf .btn{margin:0 8px 8px 0}.nf .guess{padding:12px 16px;border-left:2px solid var(--acc);background:var(--quote)}</style><section class="nf"><div class="kick">404 · page not found</div>
+<h1>这个页面不存在</h1>
+<p class="lead">可能是章节改过名、地址打错了，或者是旧版留下的链接。</p>
+<p class="en">This page doesn't exist. The lecture book is written in Chinese; use the links below to continue.</p>
+<p class="guess" id="nf-guess" hidden></p>
+<p><a class="btn p" href="index.html">《从约束推导 AI Infra》首页</a><a class="btn" href="lessons/index.html">讲义目录</a><a class="btn" href="animations/index.html">全部动画</a><a class="btn" href="https://wikieden.github.io/ai-books/">全部讲义书</a><a class="btn" href="https://wikieden.github.io/ai-books/routes/">学习路线</a></p>
+</section>
+<script>(function(){var c={"01": ["01-six-layers", "第 01 章 · 一次请求走过的六层（进行中）"], "02": ["02-request-lifecycle", "第 02 章 · 一次生成请求的处理过程：权重加载一次，每个 token 都要再读一遍"], "03": ["03-dataflow-hierarchy", "第 03 章 · 从存储程序到数据流执行：存储层次就像大楼里的厕所"], "04": ["04-key-numbers", "第 04 章 · 系统设计的关键数字：容量、算力、带宽、延迟"], "05": ["05-estimate", "第 05 章 · 用几个数字估算一次模型执行：算和读各要多久，实测为什么达不到"], "06": ["06-architecture", "第 06 章 · 需求如何推动架构：TPU、SmartNIC、Unified Bus"], "07": ["07-compute-graph", "第 07 章 · 计算图与张量结构：一个 token 经过一层要算多少"], "08": ["08-generation-budget", "第 08 章 · 自回归生成的资源账：存一次的、每步读的、用完就扔的"], "09": ["09-kv-sharing", "第 09 章 · KV 怎么变小 ①：头共享与潜变量压缩"], "10": ["10-kv-sparse-linear", "第 10 章 · KV 怎么变小 ②：窗口、稀疏、线性与混合注意力"], "11": ["11-moe", "第 11 章 · MoE：专家路由与批内权重复用"], "12": ["12-network-shape", "第 12 章 · 网络形状：深宽、专家粒度、残差与多 token 预测"], "13": ["13-model-comparison", "第 13 章 · 整个模型的资源需求与比较：存多少、算多少、能放几条请求"], "14": ["14-workload-arrival", "第 14 章 · 从单次请求到持续到达的负载：什么时候来，比来多少更要紧"], "15": ["15-agent-tasks", "第 15 章 · 多轮交互与 Agent 任务：前缀、成功成本、关键路径"], "16": ["16-multimodal-realtime", "第 16 章 · 多模态与实时交互：数据换形状，时间有死线（略讲）"], "17": ["17-training-rl", "第 17 章 · 训练与强化学习的计算和状态：为什么训练要 6ND、要存 18 字节"], "18": ["18-scaling-lifecycle", "第 18 章 · Scaling law 与全生命周期成本：训练多大、训练多久、服务多少次"], "19": ["19-accelerator-basics", "第 19 章 · 从矩阵乘法认识加速器：算多少、搬多少、耗多少电"], "20": ["20-compute-units", "第 20 章 · 计算单元：矩阵、向量、流水与低精度"], "21": ["21-memory-movement", "第 21 章 · 存储层次与数据搬移：放得下、取得到、来得及"], "22": ["22-package-interconnect", "第 22 章 · 多芯片封装与互联：计算放在哪，数据走哪条路"], "23": ["23-architecture-evolution", "第 23 章 · 架构演进与专用架构：每一代新增的东西，省掉了哪一笔"], "24": ["24-choose-accelerator", "第 24 章 · 根据架构选择加速器：先估下界，再找差距，最后算账"], "25": ["25-submit-sync", "第 25 章 · 提交、搬移与同步：从调用返回到结果可用"], "26": ["26-tiling-layout", "第 26 章 · 单个算子：分块、布局与切分"], "27": ["27-fusion-flash", "第 27 章 · 算子融合与 FlashAttention：中间结果不落地"], "28": ["28-compiler", "第 28 章 · 编译器：表达、变换与选择"], "29": ["29-runtime", "第 29 章 · 运行时：重叠、CUDA Graph、动态形状与 persistent kernel"], "30": ["30-request-view", "第 30 章 · 从局部优化到完整请求"], "31": ["31-multi-gpu", "第 31 章 · 从单卡到多卡：放得下、算得快、接得多"], "32": ["32-dp-tp-sp", "第 32 章 · 数据、张量、序列并行：复制模型、切矩阵、切激活"], "33": ["33-cp-pp-ep", "第 33 章 · 上下文、流水线、专家并行：切位置、切层、切专家"], "34": ["34-combined-parallel", "第 34 章 · 组合并行与模型规模：坐标、复用与最忙的那一组"], "35": ["35-collectives", "第 35 章 · 集合通信的实现与代价：环、树、通信库和资源竞争"], "36": ["36-topology-pool", "第 36 章 · 超节点的物理组织与内存池：数据走哪条线、借谁的内存"], "37": ["37-scale-choice", "第 37 章 · 从并行方案到超节点规模：按期限、成本和故障挑方案"], "38": ["38-cluster", "第 38 章 · 从超节点走向集群：出口、割集与 Clos 网络"], "39": ["39-cross-node", "第 39 章 · 跨节点流量与物理路径：同样的字节，走哪几张网卡"], "40": ["40-remote-access", "第 40 章 · 远程访问的路径与并发：一次读多久、同时能读几个"], "41": ["41-handoff-state", "第 41 章 · 数据交接、顺序与状态管理：什么时候能读、能覆盖、能释放"], "42": ["42-congestion", "第 42 章 · 共享网络中的拥塞与可靠性：高峰、反馈、多路径、死锁"], "43": ["43-task-completion", "第 43 章 · 从通信改进到任务完成：先看谁晚到，再看能藏多少"], "44": ["44-inference-request", "第 44 章 · 推理请求的执行过程与资源需求：一条请求的时间线和账本"], "45": ["45-batching", "第 45 章 · 批处理与请求调度：多读一次权重做更多事，但别让别人等太久"], "46": ["46-kv-cache", "第 46 章 · KV 缓存的分配、复用与释放：分页、共享、留不留"], "47": ["47-compress-offload", "第 47 章 · 压缩与卸载：少存字节、轮流驻留，各付什么代价"], "48": ["48-speculative", "第 48 章 · 推测解码：一次验证，确定好几个 token"], "49": ["49-serving-choice", "第 49 章 · 请求负载下的性能与配置选择：数正确且按时的答案"], "50": ["50-distribution", "第 50 章 · 计算与状态的分布方式：八张卡怎么接每秒 3.5 个请求"], "51": ["51-pd-split", "第 51 章 · Prefill–Decode 分离与资源配比：A100 做输入，H20 做生成"], "52": ["52-af-split", "第 52 章 · Attention–FFN 分离与异构执行：专家放 CPU 还是搬到 GPU"], "53": ["53-expert-balance", "第 53 章 · 专家放置、复制与负载均衡：最忙的那张卡定完成时刻"], "54": ["54-kv-routing", "第 54 章 · KV 的分布、共享与请求路由：存哪一级、何时取回、发给谁"], "55": ["55-scale-compare", "第 55 章 · 扩缩容、故障恢复与部署方案比较：积压多久消退"], "56": ["56-training-budget", "第 56 章 · 训练的容量与时间估算：100B token、30 天要几张卡"], "57": ["57-state-sharding", "第 57 章 · 训练状态的分片、重计算与卸载：显存不够时的三条路"], "58": ["58-pipeline-overlap", "第 58 章 · 流水调度与通信重叠：气泡、激活驻留与藏不住的那 0.08 秒"], "59": ["59-data-checkpoint", "第 59 章 · 数据输入、checkpoint 与故障恢复：几周的作业怎么扛住中断"], "60": ["60-rl-system", "第 60 章 · 强化学习训练系统：生成、验证、学习组成的反馈循环"], "61": ["61-training-choice", "第 61 章 · 从系统方案到期限与硬件选择：32 卡还是 48 卡"], "62": ["62-agent-sandbox", "第 62 章 · Agent 任务的资源需求与运行环境：先满的是内存，不是 CPU"], "63": ["63-resource-pool", "第 63 章 · 共享资源池与 RL 资源配比：资源够不够，还要看在不在一起"], "64": ["64-service-cost", "第 64 章 · 模型服务的选择、成本与扩容：按成功任务算账"], "65": ["65-interaction-time", "第 65 章 · 从模型运行时间到完整交互时间：模型 0.3 秒，用户等 12.8 秒"], "66": ["66-cross-device", "第 66 章 · 跨设备分工与会话迁移：传图片、传特征，还是传状态"], "67": ["67-wan-deploy", "第 67 章 · 广域网、无线与部署选择：剩下二十轮放哪儿"]},m=location.pathname.match(/\/(\d\d)-[^\/]*$/);
+if(m&&c[m[1]]){var g=document.getElementById("nf-guess");g.hidden=false;g.innerHTML='你要找的可能是：<a href="lessons/'+c[m[1]][0]+'.html"></a>';g.firstElementChild.textContent=c[m[1]][1]}})();</script>
+</main>
+<div class="wk-foot"><span class="wk-q">觉得有用？</span><span class="wk-gh"><a href="https://github.com/wikieden/ai-infra-from-constraints" title="在 GitHub 上给 ai-infra-from-constraints 点星"><img src="https://img.shields.io/github/stars/wikieden/ai-infra-from-constraints?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span><a href="https://wikieden.github.io/">← 回个人主页</a></div>
+<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/ai-infra-from-constraints">github.com/wikieden/ai-infra-from-constraints</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
+<script>(function(){var d=document.documentElement,K=["s","m","l","xl"];
+function save(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
+var s=document.getElementById("ab-theme");if(s){s.value=d.dataset.theme||"";s.onchange=function(){if(s.value)d.dataset.theme=s.value;else delete d.dataset.theme;save("ab-theme",s.value)}}
+document.querySelectorAll("[data-fs-step]").forEach(function(b){b.onclick=function(){var i=K.indexOf(d.dataset.fs||"m")+(+b.dataset.fsStep);i=Math.max(0,Math.min(K.length-1,i));d.dataset.fs=K[i];save("ab-fs",K[i])}});
+var nb=document.getElementById("nav-toggle"),side=document.querySelector("nav.side");if(nb&&side){nb.onclick=function(){side.classList.toggle("open")}}
+var cur=side&&side.querySelector(".cur");if(cur)cur.scrollIntoView({block:"center"});
+})();</script>
+</body></html>
