@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>第 52 章 · Attention–FFN 分离与异构执行：专家放 CPU 还是搬到 GPU · 从约束推导 AI Infra</title>
+<title>第 52 章 · Attention–FFN 分离与异构执行：专家放 CPU 还是搬到 GPU</title>
 <meta name="description" content="MoE 的专家权重大多放在主存时，是把 36 MiB 权重搬给 GPU 算，还是让 CPU 就地算、只传激活？每个专家收到几个 token 时两条路换手？CPU 用 AVX-512 还是 AMX 为什么能把交点从 72 推到 689？一批 64 个 token 会碰到多少个专家？">
 <link rel="canonical" href="https://wikieden.github.io/ai-infra-from-constraints/lessons/52-af-split.html">
 <meta property="og:type" content="article">
