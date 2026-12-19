@@ -1,6 +1,22 @@
 <!doctype html>
-<html lang="zh"><head><link rel="canonical" href="https://wikieden.github.io/ai-infra-from-constraints/animations/45-batching.html"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>batch 与每 token 读取</title><link rel="stylesheet" href="anim.css">
+<html lang="zh"><head><meta name="description" content="batch 与每 token 读取 · 批处理与请求调度：多读一次权重做更多事，但别让别人等太久：《从约束推导 AI Infra》第 45 章 · 批处理与请求调度：多读一次权重做更多事，但别让别人等太久的可交互动画，可以播放自动演示、单步推进、拖动参数看结果怎么变。">
+<link rel="canonical" href="https://wikieden.github.io/ai-infra-from-constraints/animations/45-batching.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="batch 与每 token 读取 · 批处理与请求调度：多读一次权重做更多事，但别让别人等太久 · 从约束推导 AI Infra">
+<meta property="og:description" content="batch 与每 token 读取 · 批处理与请求调度：多读一次权重做更多事，但别让别人等太久：《从约束推导 AI Infra》第 45 章 · 批处理与请求调度：多读一次权重做更多事，但别让别人等太久的可交互动画，可以播放自动演示、单步推进、拖动参数看结果怎么变。">
+<meta property="og:url" content="https://wikieden.github.io/ai-infra-from-constraints/animations/45-batching.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="batch 与每 token 读取 · 批处理与请求调度：多读一次权重做更多事，但别让别人等太久 · 从约束推导 AI Infra">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
+<meta name="twitter:title" content="batch 与每 token 读取 · 批处理与请求调度：多读一次权重做更多事，但别让别人等太久 · 从约束推导 AI Infra">
+<meta name="twitter:description" content="batch 与每 token 读取 · 批处理与请求调度：多读一次权重做更多事，但别让别人等太久：《从约束推导 AI Infra》第 45 章 · 批处理与请求调度：多读一次权重做更多事，但别让别人等太久的可交互动画，可以播放自动演示、单步推进、拖动参数看结果怎么变。">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"batch 与每 token 读取 · 批处理与请求调度：多读一次权重做更多事，但别让别人等太久","url":"https://wikieden.github.io/ai-infra-from-constraints/animations/45-batching.html","description":"batch 与每 token 读取 · 批处理与请求调度：多读一次权重做更多事，但别让别人等太久：《从约束推导 AI Infra》第 45 章 · 批处理与请求调度：多读一次权重做更多事，但别让别人等太久的可交互动画，可以播放自动演示、单步推进、拖动参数看结果怎么变。","learningResourceType":"interactive simulation","inLanguage":"zh-CN","isPartOf":{"@id":"https://wikieden.github.io/ai-infra-from-constraints/#book"},"author":{"@id":"https://wikieden.github.io/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从约束推导 AI Infra","item":"https://wikieden.github.io/ai-infra-from-constraints/"},{"@type":"ListItem","position":3,"name":"动画","item":"https://wikieden.github.io/ai-infra-from-constraints/animations/"},{"@type":"ListItem","position":4,"name":"batch 与每 token 读取 · 批处理与请求调度：多读一次权重做更多事，但别让别人等太久"}]}]}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>batch 与每 token 读取 · 批处理与请求调度：多读一次权重做更多事，但别让别人等太久 · 从约束推导 AI Infra</title><link rel="stylesheet" href="anim.css">
 <style>svg text.cap{font-size:15px;font-weight:500}svg text.num{font-size:16px;font-weight:600}</style></head>
 <body><main>
 <h1>第 45 章 · batch 多大，读的字节怎么分摊</h1>
