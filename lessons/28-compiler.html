@@ -389,10 +389,10 @@ def matmul_kernel(a, b, c, M, N, K, BM: tl.constexpr, BN: tl.constexpr):
 <h3 id="_10">代码对照：把本章的数字用代码算一遍</h3>
 <blockquote>
 <p>纯 Python，不需要 GPU。代码在仓库本地 <code>ai-infra/solutions/chapter-code/ch28_compiler.py</code>，配套测试 <code>tests/test_ch28.py</code>：</p>
-<p><code>bash  
-cd ai-infra/solutions/chapter-code  
-uv run python ch28_compiler.py   # 一步一步打印  
-uv run pytest tests/test_ch28.py</code></p>
+<pre><code class="language-bash">cd ai-infra/solutions/chapter-code
+uv run python ch28_compiler.py   # 一步一步打印
+uv run pytest tests/test_ch28.py
+</code></pre>
 </blockquote>
 <p><strong>讲义 ↔ 代码</strong>：</p>
 <table>

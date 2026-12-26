@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
 <meta name="twitter:title" content="第 06 章 · 需求如何推动架构：TPU、SmartNIC、Unified Bus · 从约束推导 AI Infra">
 <meta name="twitter:description" content="硬件为什么会长成现在的样子？Google 为什么要自己造 TPU，微软为什么把网络处理搬到网卡上，华为为什么要做统一互联？这些设计背后有没有一个共同的规律？">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/ai-infra-from-constraints/lessons/06-architecture.html#article","headline":"第 06 章 · 需求如何推动架构：TPU、SmartNIC、Unified Bus","url":"https://wikieden.github.io/ai-infra-from-constraints/lessons/06-architecture.html","description":"硬件为什么会长成现在的样子？Google 为什么要自己造 TPU，微软为什么把网络处理搬到网卡上，华为为什么要做统一互联？这些设计背后有没有一个共同的规律？","inLanguage":"zh-CN","image":"https://wikieden.github.io/ai-infra-from-constraints/og.png","dateModified":"2026-11-26","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/ai-infra-from-constraints/#book"},"mainEntityOfPage":"https://wikieden.github.io/ai-infra-from-constraints/lessons/06-architecture.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从约束推导 AI Infra","item":"https://wikieden.github.io/ai-infra-from-constraints/"},{"@type":"ListItem","position":3,"name":"第 06 章 · 需求如何推动架构：TPU、SmartNIC、Unified Bus"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/ai-infra-from-constraints/lessons/06-architecture.html#article","headline":"第 06 章 · 需求如何推动架构：TPU、SmartNIC、Unified Bus","url":"https://wikieden.github.io/ai-infra-from-constraints/lessons/06-architecture.html","description":"硬件为什么会长成现在的样子？Google 为什么要自己造 TPU，微软为什么把网络处理搬到网卡上，华为为什么要做统一互联？这些设计背后有没有一个共同的规律？","inLanguage":"zh-CN","image":"https://wikieden.github.io/ai-infra-from-constraints/og.png","dateModified":"2026-12-26","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/ai-infra-from-constraints/#book"},"mainEntityOfPage":"https://wikieden.github.io/ai-infra-from-constraints/lessons/06-architecture.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从约束推导 AI Infra","item":"https://wikieden.github.io/ai-infra-from-constraints/"},{"@type":"ListItem","position":3,"name":"第 06 章 · 需求如何推动架构：TPU、SmartNIC、Unified Bus"}]}]}</script>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
@@ -137,7 +137,7 @@ pip install jupyterlab torch numpy
 jupyter lab ch06_architecture.ipynb</code></pre><p>也可以下载后直接用 VS Code 打开 .ipynb 运行。需要 GPU 的章节在 Colab 里选「代码执行程序 → 更改运行时类型 → GPU」。</p></details></div>
 <blockquote>
 <p>本章回答：硬件为什么会长成现在的样子？Google 为什么要自己造 TPU，微软为什么把网络处理搬到网卡上，华为为什么要做统一互联？这些设计背后有没有一个共同的规律？<br />
-讲解日期：2026-11-24 · 上一章：<a href="../lessons/05-estimate.html">第 05 章 用几个数字估算一次模型执行</a> · 下一章：第 07 章 计算图与张量结构（待写）<br />
+讲解日期：2026-11-24 · 上一章：<a href="../lessons/05-estimate.html">第 05 章 用几个数字估算一次模型执行</a> · 下一章：<a href="../lessons/07-compute-graph.html">第 07 章 计算图与张量结构</a><br />
 对应原文：<code>materials/ai-infra-book/manuscripts/01-初识 AI Infra.md</code> §1.4 L367–L443（图 1-15 到 1-17，逐级传递表 L427–L436）、"谬误与陷阱" L444–L454<br />
 本章缩写：CPU = Central Processing Unit（中央 / 处理 / 单元）· FPGA = Field-Programmable Gate Array（现场 / 可编程 / 门阵列：部署以后还能改硬件逻辑的芯片）· KV = Key-Value（键 / 值）· NIC = Network Interface Card（网络 / 接口 / 卡）· PCIe = Peripheral Component Interconnect Express（外设 / 部件 / 互联 / 高速版）· RL = Reinforcement Learning（强化 / 学习）· SmartNIC = Smart Network Interface Card（智能 / 网卡）· TPU = Tensor Processing Unit（张量 / 处理 / 单元）· UB = Unified Bus（统一 / 总线，华为的统一互联）。全部缩写见 <a href="../lessons/appendix-glossary.html">缩写与术语表</a></p>
 </blockquote>
@@ -481,10 +481,10 @@ jupyter lab ch06_architecture.ipynb</code></pre><p>也可以下载后直接用 V
 <h3 id="_9">代码对照：把本章的数字用代码算一遍</h3>
 <blockquote>
 <p>纯 Python，不需要 GPU。代码在仓库本地 <code>ai-infra/solutions/chapter-code/ch06_architecture.py</code>，配套测试 <code>tests/test_ch06.py</code>：</p>
-<p><code>bash  
-cd ai-infra/solutions/chapter-code  
-uv run python ch06_architecture.py   # 一步一步打印  
-uv run pytest tests/test_ch06.py</code></p>
+<pre><code class="language-bash">cd ai-infra/solutions/chapter-code
+uv run python ch06_architecture.py   # 一步一步打印
+uv run pytest tests/test_ch06.py
+</code></pre>
 </blockquote>
 <p><strong>讲义 ↔ 代码</strong>：</p>
 <table>

@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://wikieden.github.io/ai-infra-from-constraints/og.png">
 <meta name="twitter:title" content="第 13 章 · 整个模型的资源需求与比较：存多少、算多少、能放几条请求 · 从约束推导 AI Infra">
 <meta name="twitter:description" content="把注意力、专家、连接方式合起来，五个结构不同的模型各要存多少权重、一次调用算多少、一条请求占多少状态？一张卡放下权重以后，还能同时放几条请求？上下文从 8K 到 1M，谁涨得最快？">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/ai-infra-from-constraints/lessons/13-model-comparison.html#article","headline":"第 13 章 · 整个模型的资源需求与比较：存多少、算多少、能放几条请求","url":"https://wikieden.github.io/ai-infra-from-constraints/lessons/13-model-comparison.html","description":"把注意力、专家、连接方式合起来，五个结构不同的模型各要存多少权重、一次调用算多少、一条请求占多少状态？一张卡放下权重以后，还能同时放几条请求？上下文从 8K 到 1M，谁涨得最快？","inLanguage":"zh-CN","image":"https://wikieden.github.io/ai-infra-from-constraints/og.png","dateModified":"2026-11-26","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/ai-infra-from-constraints/#book"},"mainEntityOfPage":"https://wikieden.github.io/ai-infra-from-constraints/lessons/13-model-comparison.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从约束推导 AI Infra","item":"https://wikieden.github.io/ai-infra-from-constraints/"},{"@type":"ListItem","position":3,"name":"第 13 章 · 整个模型的资源需求与比较：存多少、算多少、能放几条请求"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/ai-infra-from-constraints/lessons/13-model-comparison.html#article","headline":"第 13 章 · 整个模型的资源需求与比较：存多少、算多少、能放几条请求","url":"https://wikieden.github.io/ai-infra-from-constraints/lessons/13-model-comparison.html","description":"把注意力、专家、连接方式合起来，五个结构不同的模型各要存多少权重、一次调用算多少、一条请求占多少状态？一张卡放下权重以后，还能同时放几条请求？上下文从 8K 到 1M，谁涨得最快？","inLanguage":"zh-CN","image":"https://wikieden.github.io/ai-infra-from-constraints/og.png","dateModified":"2026-12-26","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/ai-infra-from-constraints/#book"},"mainEntityOfPage":"https://wikieden.github.io/ai-infra-from-constraints/lessons/13-model-comparison.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从约束推导 AI Infra","item":"https://wikieden.github.io/ai-infra-from-constraints/"},{"@type":"ListItem","position":3,"name":"第 13 章 · 整个模型的资源需求与比较：存多少、算多少、能放几条请求"}]}]}</script>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
@@ -137,7 +137,7 @@ pip install jupyterlab torch numpy
 jupyter lab ch13_model_comparison.ipynb</code></pre><p>也可以下载后直接用 VS Code 打开 .ipynb 运行。需要 GPU 的章节在 Colab 里选「代码执行程序 → 更改运行时类型 → GPU」。</p></details></div>
 <blockquote>
 <p>本章回答：把注意力、专家、连接方式合起来，五个结构不同的模型各要存多少权重、一次调用算多少、一条请求占多少状态？一张卡放下权重以后，还能同时放几条请求？上下文从 8K 到 1M，谁涨得最快？<br />
-讲解日期：2026-11-24 · 上一章：<a href="../lessons/12-network-shape.html">第 12 章 网络形状</a> · 下一章：第 14 章 从单次请求到持续到达的负载（待写）<br />
+讲解日期：2026-11-24 · 上一章：<a href="../lessons/12-network-shape.html">第 12 章 网络形状</a> · 下一章：<a href="../lessons/14-workload-arrival.html">第 14 章 从单次请求到持续到达的负载</a><br />
 对应原文：<code>materials/ai-infra-book/manuscripts/02-模型架构.md</code> §2.6 L637–L900（表 2-A 到 2-E、图 2-28 到 2-36）、谬误与陷阱 L901–L909<br />
 本章缩写：BF16 = Brain Float 16（Google Brain 提出的 / 浮点 / 16 位）· CED = Causal Encoder-Decoder（因果 / 编码器 / 解码器）· FFN = Feed-Forward Network（前馈 / 网络）· GQA = Grouped-Query Attention（分组 / 查询 / 注意力）· KDA = Kimi Delta Attention（Kimi 的 / 增量修正 / 注意力）· KV = Key-Value（键 / 值）· MLA = Multi-head Latent Attention（多头 / 潜变量 / 注意力）· MoE = Mixture of Experts（混合 / 专家）。全部缩写见 <a href="../lessons/appendix-glossary.html">缩写与术语表</a></p>
 </blockquote>
@@ -658,10 +658,10 @@ llm = LLM(model=&quot;Qwen/Qwen3-8B&quot;, dtype=&quot;bfloat16&quot;,
 <h3 id="_10">代码对照：把本章的数字用代码算一遍</h3>
 <blockquote>
 <p>纯 Python，不需要 GPU。代码在仓库本地 <code>ai-infra/solutions/chapter-code/ch13_model_comparison.py</code>，配套测试 <code>tests/test_ch13.py</code>：</p>
-<p><code>bash  
-cd ai-infra/solutions/chapter-code  
-uv run python ch13_model_comparison.py   # 一步一步打印  
-uv run pytest tests/test_ch13.py</code></p>
+<pre><code class="language-bash">cd ai-infra/solutions/chapter-code
+uv run python ch13_model_comparison.py   # 一步一步打印
+uv run pytest tests/test_ch13.py
+</code></pre>
 </blockquote>
 <p><strong>讲义 ↔ 代码</strong>：</p>
 <table>
